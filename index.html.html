@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regina Wambui — Customer Support Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --sage:#f2f7f2;
+    --sage-line:#dfe9e0;
+    --deep:#123a2c;
+    --leaf:#237a52;
+    --leaf-bright:#2fa06a;
+    --mint:#e2f2e6;
+    --ink:#1c2621;
+    --ink-soft:#526157;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Fraunces', serif; color:var(--deep); font-weight:600; line-height:1.15;}
+  a{color:inherit;}
+
+  /* growth-vine scroll indicator */
+  #vine-track{
+    position:fixed; left:0; top:0; width:5px; height:100%;
+    background:var(--sage-line); z-index:60;
+  }
+  #vine-fill{
+    position:absolute; left:0; top:0; width:100%; height:0%;
+    background:linear-gradient(180deg, var(--leaf-bright), var(--leaf));
+    transition:height .08s linear;
+  }
+  #vine-leaf{
+    position:absolute; left:-9px; top:0%; width:22px; height:22px;
+    transform:translateY(-50%);
+    transition:top .08s linear;
+  }
+
+  nav{
+    position:fixed; top:0; left:5px; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 40px; background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s, box-shadow .3s;
+  }
+  nav.scrolled{ border-color:var(--sage-line); box-shadow:0 4px 20px rgba(18,58,44,0.04); }
+  nav .brand{ font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem; color:var(--deep); letter-spacing:.01em;}
+  nav .brand span{color:var(--leaf-bright);}
+  nav ul{ list-style:none; display:flex; gap:28px;}
+  nav ul li a{ font-size:.85rem; font-weight:500; color:var(--ink-soft); text-decoration:none; }
+  nav ul li a:hover{ color:var(--leaf);}
+  @media (max-width:820px){ nav ul{display:none;} }
+
+  section{ padding:120px 8vw; position:relative; }
+  .alt{ background:var(--sage); }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.78rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--leaf); margin-bottom:18px;
+  }
+  .eyebrow::before{ content:''; width:16px; height:1px; background:var(--leaf-bright); }
+
+  /* HERO */
+  #hero{
+    min-height:100vh; display:flex; align-items:center;
+    padding-top:120px; padding-bottom:60px;
+    background:
+      radial-gradient(ellipse at 85% 15%, var(--mint) 0%, transparent 55%),
+      var(--white);
+  }
+  .hero-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:60px; align-items:center; width:100%; max-width:1180px; margin:0 auto; }
+  #hero h1{ font-size:clamp(2.2rem, 4vw, 3.4rem); max-width:11ch; }
+  #hero .accent{ color:var(--leaf-bright); font-style:italic; font-weight:500; }
+  #hero .lede{ margin-top:26px; font-size:1.08rem; color:var(--ink-soft); max-width:46ch; }
+  #hero .lede + .lede{ margin-top:14px; }
+  .cta-btn{
+    margin-top:36px; display:inline-flex; align-items:center; gap:10px;
+    background:var(--deep); color:var(--white); border:none;
+    padding:15px 28px; border-radius:100px; font-size:.92rem; font-weight:600;
+    text-decoration:none; cursor:pointer; transition:transform .25s, background .25s;
+  }
+  .cta-btn:hover{ background:var(--leaf); transform:translateY(-2px); }
+  .cta-btn svg{ transition:transform .25s; }
+  .cta-btn:hover svg{ transform:translateY(3px); }
+
+  .portrait-wrap{ display:flex; justify-content:center; }
+  .portrait{
+    width:280px; height:280px; border-radius:50%;
+    background:linear-gradient(160deg, var(--leaf-bright), var(--deep));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-size:5rem; color:var(--white); font-weight:600;
+    position:relative; box-shadow:0 30px 60px -20px rgba(18,58,44,0.35);
+  }
+  .portrait::after{
+    content:''; position:absolute; inset:-14px; border-radius:50%;
+    border:1.5px dashed var(--sage-line);
+  }
+  .portrait .leaf-badge{
+    position:absolute; bottom:6px; right:8px; width:52px; height:52px;
+    background:var(--white); border-radius:50%; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 20px rgba(18,58,44,0.18);
+  }
+
+  /* generic two-col */
+  .two-col{ display:grid; grid-template-columns:.9fr 1.1fr; gap:70px; max-width:1180px; margin:0 auto; align-items:start; }
+  @media (max-width:900px){ .two-col, .hero-grid{ grid-template-columns:1fr; } .portrait-wrap{ margin-top:20px; } }
+  h2{ font-size:clamp(1.7rem, 3vw, 2.3rem); max-width:14ch; }
+  .lead-copy p{ color:var(--ink-soft); margin-bottom:16px; font-size:1.02rem; max-width:56ch; }
+  .lead-copy p:last-child{ margin-bottom:0; }
+
+  /* workflow steps */
+  .steps{ max-width:1180px; margin:0 auto; }
+  .steps-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:56px; position:relative; }
+  .steps-grid::before{
+    content:''; position:absolute; top:26px; left:6%; right:6%; height:1px;
+    background:repeating-linear-gradient(90deg, var(--sage-line) 0 8px, transparent 8px 14px);
+  }
+  .step{ padding:0 18px; position:relative; }
+  .step-num{
+    width:52px; height:52px; border-radius:50%; background:var(--white);
+    border:1.5px solid var(--leaf-bright); color:var(--leaf);
+    display:flex; align-items:center; justify-content:center; font-weight:600; font-family:'Fraunces',serif;
+    margin-bottom:20px; position:relative; z-index:2; font-size:1.1rem;
+  }
+  .step h3{ font-size:1.05rem; margin-bottom:8px; }
+  .step p{ color:var(--ink-soft); font-size:.94rem; }
+  @media (max-width:820px){ .steps-grid{ grid-template-columns:1fr 1fr; gap:36px 20px;} .steps-grid::before{ display:none;} }
+  @media (max-width:520px){ .steps-grid{ grid-template-columns:1fr; } }
+
+  .closing-note{ margin-top:44px; color:var(--ink-soft); font-size:1rem; max-width:56ch; font-style:italic; border-left:2px solid var(--leaf-bright); padding-left:18px; }
+
+  /* AI section chips */
+  .chip-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+  .chip{ background:var(--mint); color:var(--leaf); border-radius:100px; padding:8px 16px; font-size:.86rem; font-weight:500; }
+
+  /* feature card */
+  .feature-card{
+    background:var(--deep); color:var(--white); border-radius:20px; padding:44px;
+    max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1fr auto; gap:30px; align-items:center;
+  }
+  .feature-card h2{ color:var(--white); }
+  .feature-card p{ color:#cfe3d6; max-width:52ch; margin-top:14px; }
+  .feature-icon{ width:110px; height:110px; border-radius:50%; background:rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; }
+  @media (max-width:700px){ .feature-card{ grid-template-columns:1fr; text-align:left;} .feature-icon{ display:none; } }
+
+  /* story */
+  blockquote{
+    font-family:'Fraunces', serif; font-weight:500; font-size:1.5rem; color:var(--deep);
+    max-width:26ch; line-height:1.35; margin-bottom:22px;
+  }
+  blockquote::before{ content:'“'; color:var(--leaf-bright); }
+  blockquote::after{ content:'”'; color:var(--leaf-bright); }
+
+  /* what I bring */
+  .bring-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; max-width:1180px; margin:50px auto 0; }
+  .bring-item{
+    display:flex; align-items:center; gap:14px; background:var(--white);
+    border:1px solid var(--sage-line); border-radius:14px; padding:18px 22px;
+  }
+  .bring-item .ico{ width:38px; height:38px; border-radius:10px; background:var(--mint); color:var(--leaf); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1.1rem; }
+  .bring-item span{ font-weight:500; font-size:.95rem; }
+  @media (max-width:700px){ .bring-grid{ grid-template-columns:1fr; } }
+
+  /* beyond work */
+  .song-card{ display:flex; align-items:center; gap:16px; background:var(--white); border:1px solid var(--sage-line); border-radius:16px; padding:18px 22px; margin-top:24px; max-width:420px; }
+  .song-art{ width:56px; height:56px; border-radius:10px; background:linear-gradient(160deg,var(--leaf-bright),var(--deep)); flex-shrink:0; }
+  .song-card .t{ font-weight:600; font-size:.95rem; }
+  .song-card .a{ color:var(--ink-soft); font-size:.85rem; }
+
+  /* why mailerlite */
+  #why{ text-align:center; }
+  #why h2{ margin:0 auto 20px; }
+  #why p{ max-width:60ch; margin:0 auto 12px; color:var(--ink-soft); font-size:1.05rem; }
+  #why .highlight{ color:var(--leaf); font-family:'Fraunces',serif; font-style:italic; font-size:1.3rem; margin:24px 0; }
+
+  /* footer */
+  footer{ background:var(--deep); color:var(--white); text-align:center; padding:100px 8vw 70px; }
+  footer h2{ color:var(--white); max-width:20ch; margin:0 auto 20px; }
+  footer p{ color:#bcd3c4; max-width:52ch; margin:0 auto 30px; }
+  footer .sign{ margin-top:50px; color:#8fae9c; font-size:.85rem; letter-spacing:.05em; }
+
+  ::selection{ background:var(--mint); color:var(--deep); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="vine-track"><div id="vine-fill"></div>
+  <svg id="vine-leaf" viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 16 4 9.5C4 5.9 6.9 3 10.5 3C11 5 12.5 6.5 14.5 7C14.9 8.7 16 10 17.5 10.5C17.8 14 15 18 12 21Z" fill="#2fa06a"/></svg>
+</div>
+
+<nav id="nav">
+  <div class="brand">Regina <span>Wambui</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#habit">How I Work</a></li>
+    <li><a href="#ai">AI &amp; Support</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#why">Why MailerLite</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <h1>Clear communication. Calm under pressure. <span class="accent">Customer-first</span> support.</h1>
+      <p class="lede">Hi, I'm Regina Wambui, a Customer Support Specialist with over five years of experience helping customers solve problems with empathy, ownership, and clear communication.</p>
+      <p class="lede">Every customer interaction is a chance to build trust, create confidence, and leave someone feeling better than when they reached out.</p>
+      <a href="#about" class="cta-btn">Discover my story
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+    </div>
+    <div class="portrait-wrap">
+      <div class="portrait">RW
+        <div class="leaf-badge">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 16 4 9.5C4 5.9 6.9 3 10.5 3C11 5 12.5 6.5 14.5 7C14.9 8.7 16 10 17.5 10.5C17.8 14 15 18 12 21Z" fill="#237a52"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="two-col">
+    <div>
+      <div class="eyebrow">About me</div>
+      <h2>More than solving tickets</h2>
+    </div>
+    <div class="lead-copy">
+      <p>Throughout my career in international logistics and customer support, I've learned that customers rarely remember every detail of a solution — they remember how they were treated.</p>
+      <p>Whether I'm handling urgent shipment issues, investigating complex problems, or guiding someone through an unfamiliar process, my goal is always the same: make the experience feel simple, supportive, and human.</p>
+      <p>That mindset is what excites me about customer support, and why I'm excited about the opportunity to join MailerLite.</p>
+    </div>
+  </div>
+</section>
+
+<section id="habit" class="alt">
+  <div class="steps">
+    <div class="eyebrow" style="justify-content:center; display:flex;">The habit that changed my support career</div>
+    <h2 style="text-align:center; max-width:none; margin:0 auto;">Pause. Understand. Solve. Follow through.</h2>
+    <p style="text-align:center; color:var(--ink-soft); max-width:56ch; margin:18px auto 0;">One habit has transformed the way I support customers — before responding, I pause long enough to understand the customer's actual goal, not just the immediate problem.</p>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Investigate thoroughly</h3>
+        <p>Look past the surface issue to understand what's really going on.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Communicate clearly</h3>
+        <p>Explain things simply, so nothing gets lost in translation.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Take ownership</h3>
+        <p>Treat every case as mine to see through, not to hand off.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Follow through</h3>
+        <p>Stay engaged until the issue is genuinely, fully resolved.</p>
+      </div>
+    </div>
+    <p class="closing-note">This workflow has helped me reduce misunderstandings, improve first-contact resolutions, and create more confident customer experiences. Speed matters — but clarity and trust matter even more.</p>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="two-col">
+    <div>
+      <div class="eyebrow">AI + human support</div>
+      <h2>AI makes me faster. Empathy makes me better.</h2>
+    </div>
+    <div class="lead-copy">
+      <p>I see AI becoming an everyday teammate — one that can help with:</p>
+      <div class="chip-row">
+        <span class="chip">Summarizing conversations</span>
+        <span class="chip">Drafting replies</span>
+        <span class="chip">Improving writing</span>
+        <span class="chip">Searching documentation</span>
+        <span class="chip">Organizing information</span>
+        <span class="chip">Cutting repetitive work</span>
+      </div>
+      <p style="margin-top:24px;">But support isn't just about information. When customers are frustrated, confused, or anxious, they're not only looking for answers — they're looking for reassurance. Empathy, patience, active listening, and good judgment are qualities technology can support, but never fully replace.</p>
+      <p>To me, AI should free support professionals to spend more time doing what humans do best: connecting with people.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="feature-card">
+    <div>
+      <div class="eyebrow" style="color:#8fd6ac;">My favorite MailerLite feature</div>
+      <h2>Simplicity, done right</h2>
+      <p>After exploring MailerLite, my favorite feature is the Drag &amp; Drop Email Builder. It reflects something I genuinely appreciate in software: making powerful tools feel simple. Anyone can create beautiful emails without feeling overwhelmed — and that's exactly what great product design should do.</p>
+    </div>
+    <div class="feature-icon">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="two-col">
+    <div>
+      <div class="eyebrow">A customer I'll never forget</div>
+      <h2>Reducing someone's stress on a hard day</h2>
+    </div>
+    <div class="lead-copy">
+      <blockquote>They never felt alone during the process.</blockquote>
+      <p>One customer had an urgent international shipment delayed by documentation issues. Instead of simply sending an update, I took ownership — coordinating with multiple departments, monitoring the shipment closely, and communicating every step until it was fully resolved.</p>
+      <p>The customer thanked me afterward — not just because the shipment arrived, but because of how they felt along the way. That experience reminded me that support isn't only about solving problems. It's about reducing someone's stress on what may already be a difficult day.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="two-col">
+    <div>
+      <div class="eyebrow">Looking ahead</div>
+      <h2>Where I see myself in five years</h2>
+    </div>
+    <div class="lead-copy">
+      <p>Five years from now, I hope to be a Senior Customer Support or Customer Success professional, helping shape exceptional customer experiences while mentoring others. I see customer support as a long-term career — technology keeps evolving, which means there's always something new to learn.</p>
+      <p>Helping customers succeed while continuously improving my own skills is exactly the kind of work I want to keep doing.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="two-col">
+    <div>
+      <div class="eyebrow">Beyond work</div>
+      <h2>What keeps me grounded ✨</h2>
+    </div>
+    <div class="lead-copy">
+      <p>Outside work, I enjoy learning new technologies, taking long walks, and spending time with family and friends. I also believe that becoming a better person every day makes me a better teammate — and a better support professional.</p>
+      <div class="song-card">
+        <div class="song-art"></div>
+        <div>
+          <div class="t">Hall of Fame</div>
+          <div class="a">The Script — my go-to motivation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="alt">
+  <div class="eyebrow" style="justify-content:center;">Why MailerLite</div>
+  <h2>You value simplicity</h2>
+  <p>Not only in your product, but in the way you communicate with customers. Those values resonate deeply with how I approach support.</p>
+  <p class="highlight">I'd be proud to contribute to a company that genuinely cares about both its customers and its team.</p>
+</section>
+
+<section>
+  <div style="max-width:1180px; margin:0 auto;">
+    <div class="eyebrow" style="justify-content:center; display:flex;">What I bring</div>
+    <h2 style="text-align:center; max-width:none; margin:0 auto;">Experience &amp; strengths</h2>
+    <div class="bring-grid">
+      <div class="bring-item"><div class="ico">⭐</div><span>5+ years in customer support</span></div>
+      <div class="bring-item"><div class="ico">🤝</div><span>Empathy-led problem solving</span></div>
+      <div class="bring-item"><div class="ico">💬</div><span>Excellent written communication</span></div>
+      <div class="bring-item"><div class="ico">🚀</div><span>Fast learner</span></div>
+      <div class="bring-item"><div class="ico">🔍</div><span>Strong problem solver</span></div>
+      <div class="bring-item"><div class="ico">💚</div><span>Customer-first mindset</span></div>
+      <div class="bring-item"><div class="ico">📚</div><span>Tech curious</span></div>
+      <div class="bring-item"><div class="ico">✅</div><span>Ownership mindset</span></div>
+      <div class="bring-item"><div class="ico">🌍</div><span>Cross-functional collaboration</span></div>
+      <div class="bring-item"><div class="ico">⚡</div><span>Calm under pressure</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2>Let's build great customer experiences together</h2>
+  <p>Thank you for taking the time to get to know me. I hope this page showed not only my experience, but how I think, communicate, and approach customer support. If you're looking for someone curious, dependable, empathetic, and committed to great customer experiences — I'd love to contribute to the MailerLite team.</p>
+  <div class="sign">💚 Thank you for visiting</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const vineFill = document.getElementById('vine-fill');
+  const vineLeaf = document.getElementById('vine-leaf');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    vineFill.style.height = pct + '%';
+    vineLeaf.style.top = pct + '%';
+    nav.classList.toggle('scrolled', scrollTop > 20);
+  });
+</script>
+
+</body>
+</html>
